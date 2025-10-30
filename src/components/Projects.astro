@@ -1,0 +1,124 @@
+---
+import GitHub from "./icons/GitHub.astro"
+import NextJS from "./icons/NextJS.astro"
+import Tailwind from "./icons/Tailwind.astro"
+import python from "./icons/python.astro"
+import React from "./icons/React.astro"
+import TypeScript from "./icons/Typescript.astro"
+import fastapi from "./icons/Fastapi.astro"
+import Link from "./icons/Link.astro"
+import LinkButton from "./LinkButton.astro"
+
+
+const TAGS_docsflow = {
+  NEXT: {
+    name: "React",
+    class: "bg-black text-white",
+    icon: React,
+  },
+  TAILWIND: {
+    name: "Tailwind",
+    class: "bg-[#003159] text-white",
+    icon: Tailwind,
+  },
+  TypeScript: {
+    name: "TypeScript",
+    class: "bg-[#003159] text-white",
+    icon: TypeScript,
+  },
+}
+const TAGS_gestor = {
+  NEXT: {
+    name: "python",
+    class: "bg-black text-white",
+    icon: python,
+  },
+  TAILWIND: {
+    name: "fastAPI",
+    class: "bg-[#003159] text-white",
+    icon: fastapi,
+  },
+}
+const PROJECTS = [
+  {
+    title: "DocsFlow - Sistema de Gestión de Documentos Operativos",
+    description:
+      "una plataforma web para empresas privadas que permita subir archivos PDF con información operativa, procesarlos automáticamente y almacenarlos en una base de datos estructurada para facilitar su búsqueda, visualización y gestión por departamento. ",
+    link: "https://gestion-documentos-operativos-frontend-r2ilv29fv.vercel.app",
+    github: "https://github.com/victormoreno-2007/gestorReservas.git",
+    image: "/projects/svgl.webp",
+    tags: [TAGS_docsflow.NEXT, TAGS_docsflow.TAILWIND,TAGS_docsflow.TypeScript],
+  },
+  {
+    title: "Gestor de Reservas de Salas de Coworking",
+    description:
+      "Construir una API REST con Python que permita el registro e inicio de sesión de usuarios con autenticación, la creación y administración de salas de coworking, sistema de reservas con validaciones de horarios y la generación de reportes simples.",
+    github: "https://github.com/victormoreno-2007/gestorReservas.git",
+    image: "/projects/svgl.webp",
+    tags: [TAGS_gestor.NEXT, TAGS_gestor.TAILWIND],
+  },
+  {
+    title: "tienda online",
+    description:
+      "Crear una aplicación web que consuma datos desde la API pública https://fakestoreapi.com/products, los represente dinámicamente en el DOM, y permita a los usuarios interactuar con dichos productos a través de un sistema de carrito de compras con persistencia de datos en localStorage",
+    link: "https://project-javascript-3yyh5oqpj-victor-morenos-projects-91b4041e.vercel.app/",
+    github: "https://github.com/victormoreno-2007/ProjectJavascript.git",
+    image: "/projects/javascript.png",
+    tags: [TAGS_gestor.NEXT, TAGS_gestor.TAILWIND],
+  },
+]
+---
+
+<div class="flex flex-col gap-y-16">
+  {
+    PROJECTS.map(({ image, title, description, tags, link, github }) => (
+    <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
+  <div class="w-full md:w-1/2">
+    <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
+      <img alt="Recién llegado vs 5 años en Nueva Zelanda" class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105" loading="lazy" src={image} />
+    </div>
+  </div>
+
+  <div class="w-full md:w-1/2 md:max-w-lg">
+    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
+      {title}
+    </h3>
+    <div class="flex flex-wrap mt-2">
+      <ul class="flex flex-row mb-2 gap-x-2">
+          {tags.map((tag) => (
+            <li>
+              <span
+                class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
+              >
+                <tag.icon class="size-4" />
+                {tag.name}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+      <div class="mt-2 text-gray-700 dark:text-gray-400">{description}</div>
+      <footer class="flex items-end justify-start mt-4 gap-x-4">
+          {github && (
+            <LinkButton href={github}>
+              <GitHub class="size-6" />
+              Code
+              
+            </LinkButton>
+          )}
+          {link && (
+            <LinkButton href={link}>
+              <Link class="size-4" />
+              Preview
+            </LinkButton>
+          )}
+        </footer>
+    </div>
+  </div>
+</article>
+    ))
+  }
+</div>
+
+
+
