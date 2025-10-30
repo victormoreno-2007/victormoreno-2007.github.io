@@ -1,0 +1,24 @@
+---
+import ExperienceItem from "./ExperienceItem.astro"
+
+const EXPERIENCE = [
+  {
+    date: "Actualmente...",
+    title: "Desarrollador Full Stack Junior",
+    company: "Proyectos personales y académicos",
+    description:
+      "Aunque aún no cuento con experiencia laboral formal, he desarrollado diversos proyectos personales y académicos donde he aplicado mis conocimientos en desarrollo web, backend y bases de datos. A través de estos proyectos he fortalecido mis habilidades en resolución de problemas, trabajo en equipo y buenas prácticas de programación.",
+  }
+]
+---
+
+<ol class="relative mt-16">
+  {
+    EXPERIENCE.map((experience) => (
+      <li class="">
+        <ExperienceItem {...experience} />
+      </li>
+    ))
+  }
+</ol>
+
